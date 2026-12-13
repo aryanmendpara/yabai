@@ -996,9 +996,9 @@ struct window *window_manager_find_closest_managed_window_in_direction(struct wi
     return window_manager_find_window(wm, closest->window_order[0]);
 }
 
-struct window *window_manager_find_prev_managed_window(struct space_manager *sm, struct window_manager *wm, struct window *window)
+struct window *window_manager_find_prev_managed_window(struct window_manager *wm, struct window *window)
 {
-    struct view *view = space_manager_find_view(sm, space_manager_active_space());
+    struct view *view = window_manager_find_managed_window(wm, window);
     if (!view) return NULL;
 
     struct window_node *node = view_find_window_node(view, window->id);
@@ -1010,9 +1010,9 @@ struct window *window_manager_find_prev_managed_window(struct space_manager *sm,
     return window_manager_find_window(wm, prev->window_order[0]);
 }
 
-struct window *window_manager_find_next_managed_window(struct space_manager *sm, struct window_manager *wm, struct window *window)
+struct window *window_manager_find_next_managed_window(struct window_manager *wm, struct window *window)
 {
-    struct view *view = space_manager_find_view(sm, space_manager_active_space());
+    struct view *view = window_manager_find_managed_window(wm, window);
     if (!view) return NULL;
 
     struct window_node *node = view_find_window_node(view, window->id);
@@ -1325,13 +1325,9 @@ void window_manager_focus_window_with_raise(ProcessSerialNumber *window_psn, uin
 {
     TIME_FUNCTION;
 
-#if 1
     _SLPSSetFrontProcessWithOptions(window_psn, window_id, kCPSUserGenerated);
     window_manager_make_key_window(window_psn, window_id);
     AXUIElementPerformAction(window_ref, kAXRaiseAction);
-#else
-    scripting_addition_focus_window(window_id);
-#endif
 }
 
 #pragma clang diagnostic push

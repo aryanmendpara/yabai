@@ -98,45 +98,6 @@ static int (*cgs_move_managed_space_to_display_index_fp)(int cid, uint64_t sid, 
 static pthread_t daemon_thread;
 static int daemon_sockfd;
 
-static void dump_class_info(Class c)
-{
-    const char *name = class_getName(c);
-    unsigned int count = 0;
-
-    Ivar *ivar_list = class_copyIvarList(c, &count);
-    for (int i = 0; i < count; i++) {
-        Ivar ivar = ivar_list[i];
-        const char *ivar_name = ivar_getName(ivar);
-        NSLog(@"%s ivar: %s", name, ivar_name);
-    }
-    if (ivar_list) free(ivar_list);
-
-    objc_property_t *property_list = class_copyPropertyList(c, &count);
-    for (int i = 0; i < count; i++) {
-        objc_property_t property = property_list[i];
-        const char *prop_name = property_getName(property);
-        NSLog(@"%s property: %s", name, prop_name);
-    }
-    if (property_list) free(property_list);
-
-    Method *method_list = class_copyMethodList(c, &count);
-    for (int i = 0; i < count; i++) {
-        Method method = method_list[i];
-        const char *method_name = sel_getName(method_getName(method));
-        NSLog(@"%s method: %s", name, method_name);
-    }
-    if (method_list) free(method_list);
-}
-
-static Class dump_class_info_by_name(const char *name)
-{
-    Class c = objc_getClass(name);
-    if (c != nil) {
-        dump_class_info(c);
-    }
-    return c;
-}
-
 static uint64_t static_base_address(void)
 {
     const struct segment_command_64 *command = getsegbyname("__TEXT");

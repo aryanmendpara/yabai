@@ -426,17 +426,6 @@ static inline void daemon_fail(FILE *rsp, char *fmt, ...)
     va_end(ap);
 }
 
-__unused static inline void daemon_deprecated(FILE *rsp, char *fmt, ...)
-{
-    if (!rsp) return;
-
-    va_list ap;
-    va_start(ap, fmt);
-    fprintf(rsp, "deprecation warning: ");
-    vfprintf(rsp, fmt, ap);
-    va_end(ap);
-}
-
 static void parse_key_value_pair(char *token, char **key, char **value, bool *exclusion)
 {
     *key = token;
@@ -1016,7 +1005,7 @@ static struct selector parse_window_selector(FILE *rsp, char **message, struct w
             }
         } else if (token_equals(result.token, ARGUMENT_COMMON_SEL_PREV)) {
             if (acting_window) {
-                struct window *prev_window = window_manager_find_prev_managed_window(&g_space_manager, &g_window_manager, acting_window);
+                struct window *prev_window = window_manager_find_prev_managed_window(&g_window_manager, acting_window);
                 if (prev_window) {
                     result.window = prev_window;
                 } else {
@@ -1027,7 +1016,7 @@ static struct selector parse_window_selector(FILE *rsp, char **message, struct w
             }
         } else if (token_equals(result.token, ARGUMENT_COMMON_SEL_NEXT)) {
             if (acting_window) {
-                struct window *next_window = window_manager_find_next_managed_window(&g_space_manager, &g_window_manager, acting_window);
+                struct window *next_window = window_manager_find_next_managed_window(&g_window_manager, acting_window);
                 if (next_window) {
                     result.window = next_window;
                 } else {

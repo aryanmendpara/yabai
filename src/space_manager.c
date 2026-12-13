@@ -653,9 +653,17 @@ uint64_t space_manager_last_space(void)
 uint64_t space_manager_active_space(void)
 {
     uint32_t did = 0;
-    struct window *window = window_manager_focused_window(&g_window_manager);
 
-    if (window) did = window_display_id(window->id);
+    //
+    // NOTE(venus): with a single active display every window is on that display, so
+    // the focused-window round-trip (SLS + AX) cannot change the answer.
+    //
+
+    if (display_manager_active_display_count() > 1) {
+        struct window *window = window_manager_focused_window(&g_window_manager);
+        if (window) did = window_display_id(window->id);
+    }
+
     if (!did)   did = display_manager_active_display_id();
     if (!did)   return 0;
 

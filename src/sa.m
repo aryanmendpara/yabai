@@ -545,13 +545,6 @@ bool scripting_addition_set_shadow(uint32_t wid, bool shadow)
     return sa_payload_send(SA_OPCODE_WINDOW_SHADOW);
 }
 
-bool scripting_addition_focus_window(uint32_t wid)
-{
-    sa_payload_init();
-    pack(wid);
-    return sa_payload_send(SA_OPCODE_WINDOW_FOCUS);
-}
-
 bool scripting_addition_scale_window(uint32_t wid, float x, float y, float w, float h)
 {
     sa_payload_init();

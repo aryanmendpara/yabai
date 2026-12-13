@@ -14,10 +14,8 @@ struct buf_hdr
 
 #define buf_len(b) ((b) ? buf__hdr(b)->len : 0)
 #define buf_cap(b) ((b) ? buf__hdr(b)->cap : 0)
-#define buf_last(b) ((b)[buf_len(b)-1])
 #define buf_push(b, x) (buf__fit(b, 1), (b)[buf_len(b)] = (x), buf__hdr(b)->len++)
 #define buf_del(b, x) ((b) ? (b)[x] = (b)[buf_len(b)-1], buf__hdr(b)->len-- : 0)
-#define buf_free(b) ((b) ? free(buf__hdr(b)) : 0)
 
 static void *buf__grow_f(const void *buf, int new_len, int elem_size)
 {
@@ -44,7 +42,6 @@ struct ts_buf_hdr
 
 #define ts_buf_len(b) ((b) ? ts_buf__hdr(b)->len : 0)
 #define ts_buf_cap(b) ((b) ? ts_buf__hdr(b)->cap : 0)
-#define ts_buf_last(b) ((b)[ts_buf_len(b)-1])
 #define ts_buf_push(b, x) (ts_buf__fit(b, 1), (b)[ts_buf_len(b)] = (x), ts_buf__hdr(b)->len++)
 #define ts_buf_del(b, x) ((b) ? (b)[x] = (b)[ts_buf_len(b)-1], ts_buf__hdr(b)->len-- : 0)
 

@@ -6,6 +6,17 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [7.1.28-macos27.6] - 2026-12-13
+
+### Removed
+- Dead code with no runtime behaviour: `daemon_deprecated`, the unused payload `dump_class_info` helpers, the unreachable `scripting_addition_focus_window` client (the `SA_OPCODE_WINDOW_FOCUS` payload opcode is kept for protocol compatibility), the unused `src/misc/autorelease.h` swizzling experiment, and six unreferenced macros.
+
+### Changed
+- Window focus is cheaper. `window --focus next` / `--focus prev` and the first/last-window helpers resolve the acting window's managed view directly instead of querying the active space through the focused window; the single-display active-space path skips the focused-window SLS/AX round-trip; and focus events compare window spaces only when window opacity is enabled and resolve display IDs only when more than one display is active. Several IPC calls are removed from every focus/space command.
+
+### Verified
+- macOS 27.2.1 `26B131`, Apple Silicon (`arm64e`), single display: debug and release builds are warning-clean with `-Wall -Wextra` plus unused-function/variable/parameter/macro warnings; the `tests` suite passes; `window --focus next/prev/first/last`, `space --create/--destroy/--focus/--swap`, `display --space`, and `window --space` succeed; space create/destroy succeed with Mission Control open.
+
 ## [7.1.28-macos27.5] - 2026-11-04
 
 ### Fixed

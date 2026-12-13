@@ -36,7 +36,8 @@ static void update_window_notifications(void)
 static void window_did_receive_focus(struct window_manager *wm, struct mouse_state *ms, struct window *window)
 {
     struct window *focused_window = window_manager_find_window(wm, wm->focused_window_id);
-    if (focused_window && focused_window != window && window_space(focused_window->id) == window_space(window->id)) {
+    if (wm->enable_window_opacity && focused_window && focused_window != window &&
+        window_space(focused_window->id) == window_space(window->id)) {
         window_manager_set_window_opacity(wm, focused_window, g_window_manager.normal_window_opacity);
     }
 
@@ -46,6 +47,7 @@ static void window_did_receive_focus(struct window_manager *wm, struct mouse_sta
         // NOTE(venus): only warp the cursor when focus crosses a display boundary;
         // warping on same-display focus changes is too jumpy.
         if (ms->ffm_window_id != window->id && focused_window &&
+            display_manager_active_display_count() > 1 &&
             window_display_id(focused_window->id) != window_display_id(window->id)) {
             window_manager_center_mouse(wm, window);
         }

@@ -1,7 +1,6 @@
 #ifndef WINDOW_MANAGER_H
 #define WINDOW_MANAGER_H
 
-#define kCPSAllWindows    0x100
 #define kCPSUserGenerated 0x200
 #define kCPSNoWindows     0x400
 
@@ -127,8 +126,8 @@ struct window *window_manager_find_window_at_point_filtering_window(struct windo
 struct window *window_manager_find_window_at_point(struct window_manager *wm, CGPoint point);
 struct window *window_manager_find_window_below_cursor(struct window_manager *wm);
 struct window *window_manager_find_closest_managed_window_in_direction(struct window_manager *wm, struct window *window, int direction);
-struct window *window_manager_find_prev_managed_window(struct space_manager *sm, struct window_manager *wm, struct window *window);
-struct window *window_manager_find_next_managed_window(struct space_manager *sm, struct window_manager *wm, struct window *window);
+struct window *window_manager_find_prev_managed_window(struct window_manager *wm, struct window *window);
+struct window *window_manager_find_next_managed_window(struct window_manager *wm, struct window *window);
 struct window *window_manager_find_first_managed_window(struct space_manager *sm, struct window_manager *wm);
 struct window *window_manager_find_last_managed_window(struct space_manager *sm, struct window_manager *wm);
 struct window *window_manager_find_recent_managed_window(struct window_manager *wm);
