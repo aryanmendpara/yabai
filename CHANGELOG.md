@@ -6,7 +6,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-## [7.1.28-macos27.6] - 2026-12-13
+## [7.1.29-macos27] - 2026-12-13
 
 ### Removed
 - Dead code with no runtime behaviour: `daemon_deprecated`, the unused payload `dump_class_info` helpers, the unreachable `scripting_addition_focus_window` client (the `SA_OPCODE_WINDOW_FOCUS` payload opcode is kept for protocol compatibility), the unused `src/misc/autorelease.h` swizzling experiment, and six unreferenced macros.
