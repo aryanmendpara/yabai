@@ -58,6 +58,13 @@ Four things differ from upstream `asmvik/yabai`:
    is disabled (`OSAX_ATTRIB_SET_WINDOW` is no longer part of
    `OSAX_ATTRIB_ALL`), so the SA still validates.
 
+   Window moves are separate: on macOS 27 `SLSPerformAsynchronousBridgedWindowManagementOperation`
+   still resolves in SkyLight's cached symbol table but silently does nothing
+   from the yabai process, so `window --space` (and the
+   `shift + hyper + <position>` bindings) appeared to succeed without moving
+   anything. yabai now skips the bridged call on 27 and uses the existing
+   scripting-addition `SA_OPCODE_WINDOW_TO_SPACE` path from Dock instead.
+
 3. **Scripting-addition load fix** (`src/sa.m`).
    Upstream refuses to inject the SA on arm64 unless the boot-arg
    `-arm64e_preview_abi` is present. That boot-arg is only needed for the
@@ -291,7 +298,7 @@ It falls back to ad-hoc signing (with a warning) when `yabai-cert` is missing.
 | `missing required nvram boot-arg '-arm64e_preview_abi'` | You are running an upstream or older build. Use this fork's binary (the check is scoped to macOS < 14.4 here). |
 | `could not access accessibility features! abort..` | Grant Accessibility to the exact installed path (`/usr/local/bin/yabai`) and restart the service. |
 | `cannot create/destroy space due to an error with the scripting-addition` | The SA is not injected. Run `sudo /usr/local/bin/yabai --load-sa` and check `/tmp/yabai-sa_<user>.socket`. |
-| `space --move` / `--swap` / `window --space` returns success but nothing moves | The injected SA is old. `/usr/local/bin/yabai --uninstall-sa && sudo /usr/local/bin/yabai --load-sa`, then confirm the payload logs `using CGSMoveManagedSpaceToDisplayIndex`. |
+| `window --space` returns success but nothing moves | Older builds took SkyLight's bridged window-move path on macOS 27, which silently no-ops from the yabai process. Fixed in the 2026-12-18 `v7.1.29-macos27` update: window moves now go through the scripting-addition. Reinstall (`make install`), re-sign, restart the service, and run `yabai-sudoers`. |
 | SA stops working after Dock restarts | Ensure the `dock_did_restart` signal and the sudoers rule from §7.2 are in place. |
 | Window stuck at the screen edge after dragging it between spaces in Mission Control | Fixed in `v7.1.28-macos27.2`: Mission Control is detected by polling its chrome windows, and window/space membership is reconciled when it closes. |
 | `cannot … because mission-control is active.` while Mission Control is open | Fixed in `v7.1.28-macos27.5`: space commands run while Mission Control is open. Upgrade, reinstall (`make install`), run `yabai-sudoers`, and `yabai --restart-service`. |

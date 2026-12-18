@@ -8,6 +8,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [7.1.29-macos27] - 2026-12-13
 
+### Fixed
+- `window --space` and the `shift + hyper + <position>` bindings move windows between spaces on macOS 27 again. SkyLight's `SLSPerformAsynchronousBridgedWindowManagementOperation` still resolves from the dyld shared cache but silently no-ops from the yabai process on 27, so yabai skips it on 27 and uses the scripting-addition window-move path from Dock instead.
+
 ### Removed
 - Dead code with no runtime behaviour: `daemon_deprecated`, the unused payload `dump_class_info` helpers, the unreachable `scripting_addition_focus_window` client (the `SA_OPCODE_WINDOW_FOCUS` payload opcode is kept for protocol compatibility), the unused `src/misc/autorelease.h` swizzling experiment, and six unreferenced macros.
 
